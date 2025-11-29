@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libre Tentación - Chocolates Premium</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e6d4c0 100%);
+            min-height: 100vh;
+        }
+
+        .navbar{
+            background: linear-gradient(135deg, #6d4c41 0%, #4e342e 100%);
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-left{
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo{
+            font-weight: bold;
+            font-size: 42px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:hover{
+            transform: scale(1.05);
+        }
+
+        .logo::before{
+            content: '🍫';
+            font-size: 50px;
+            -webkit-text-fill-color: initial;
+            text-shadow: none;
+        }
+
+        .banner{
+            background: linear-gradient(135deg, rgba(109, 76, 65, 0.9), rgba(78, 52, 46, 0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0 Q300,60 600,0 T1200,0 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease;
+        }
+
+        .banner h1{
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            letter-spacing: 2px;
+        }
+
+        .banner p{
+            font-size: 20px;
+            opacity: 0.95;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .container{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px 60px;
+        }
+
+        .section-title{
+            text-align: center;
+            font-size: 32px;
+            color: #4e342e;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after{
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #6d4c41, #d4a574, #6d4c41);
+            border-radius: 2px;
+        }
+
+        .grid-productos{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 30px;
+        }
+
+        .card{
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before{
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(212, 165, 116, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .card:hover::before{
+            opacity: 1;
+        }
+
+        .card:hover{
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(109, 76, 65, 0.25);
+        }
+
+        .card-image-container{
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .card img{
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover img{
+            transform: scale(1.1);
+        }
+
+        .badge{
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ff6f61, #ff5043);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 111, 97, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse{
+            0%, 100%{ transform: scale(1); }
+            50%{ transform: scale(1.05); }
+        }
+
+        .card h3{
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #4e342e;
+            font-weight: 700;
+            line-height: 1.3;
+            min-height: 50px;
+        }
+
+        .card p.descripcion{
+            font-size: 14px;
+            color: #666;
+            margin: 15px 0 20px;
+            line-height: 1.6;
+            min-height: 70px;
+        }
+
+        .card-footer{
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .cantidad-selector{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #d4a574;
+            border-radius: 30px;
+            padding: 6px 12px;
+            background: #fafafa;
+        }
+
+        .cantidad-btn{
+            background: linear-gradient(135deg, #6d4c41, #4e342e);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cantidad-btn:hover{
+            background: linear-gradient(135deg, #4e342e, #3e2723);
+            transform: scale(1.15);
+        }
+
+        .cantidad-btn:active{
+            transform: scale(0.95);
+        }
+
+        .cantidad-display{
+            min-width: 35px;
+            text-align: center;
+            font-weight: bold;
+            color: #4e342e;
+            font-size: 16px;
+        }
+
+        .btn-comprar{
+            flex: 1;
+            padding: 12px 25px;
+            border: none;
+            background: linear-gradient(135deg, #ff6f61 0%, #ff5043 100%);
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 111, 97, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-comprar:hover{
+            background: linear-gradient(135deg, #ff5043 0%, #ff3d2e 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 111, 97, 0.4);
+        }
+
+        .btn-comprar:active{
+            transform: translateY(0);
+        }
+
+        .notification{
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            padding: 18px 28px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            z-index: 1000;
+            animation: slideInUp 0.5s ease;
+            display: none;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .notification.show{
+            display: block;
+        }
+
+        .carrito-flotante{
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, #6d4c41, #4e342e);
+            color: white;
+            padding: 18px 25px;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+        }
+
+        .carrito-flotante:hover{
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+        }
+
+        .carrito-count{
+            background: #ff6f61;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes fadeIn{
+            from{ opacity: 0; transform: translateY(-20px); }
+            to{ opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp{
+            from{ transform: translateY(100px); opacity: 0; }
+            to{ transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes bounce{
+            0%, 100%{ transform: scale(1); }
+            50%{ transform: scale(1.2); }
+        }
+
+        @media (max-width: 768px){
+            .logo{
+                font-size: 28px;
+            }
+            
+            .banner h1{
+                font-size: 32px;
+            }
+
+            .grid-productos{
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .container{
+                padding: 0 20px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <div class="logo">LIBRE TENTACIÓN</div>
+        </div>
+    </header>
+
+    <div class="banner">
+        <h1>✨ COLECCIÓN PREMIUM DE CHOCOLATES ✨</h1>
+        <p>Experiencias únicas con los mejores frutos secos seleccionados</p>
+    </div>
+
+    <main class="container">
+        <h2 class="section-title">NUESTROS CHOCOLATES SALUDABLES</h2>
+        
+        <section class="grid-productos">
+
+            <article class="card" data-producto="1">
+                <div class="card-image-container">
+                    <img src="pistacho.jpg" alt="pistacho">
+                    <span class="badge">💎 Premium</span>
+                </div>
+                <h2>Chocolates con pistacho </h2>
+                <p class="descripcion">
+                    Chocolate suave con trozos de pistacho seleccionado que brindan un sabor único y delicado
+                </p>
+                <div class="card-footer">
+                    <div class="cantidad-selector">
+                        <button class="cantidad-btn" onclick="cambiarCantidad(1, -1)">-</button>
+                        <span class="cantidad-display" id="cantidad-1">1</span>
+                        <button class="cantidad-btn" onclick="cambiarCantidad(1, 1)">+</button>
+                    </div>
+                    <button class="btn-comprar" onclick="agregarAlCarrito(1, 'Chocolate con Almendras')">
+                        🛒 Agregar
+                    </button>
+                </div>
+            </article>
+            <article class="card" data-producto="2">
+                <div class="card-image-container">
+                    <img src="avellanas.webp" alt="avellanas">
+                    <span class="badge">💎 Premium</span>
+                </div>
+                <h2>Chocolates con avellanas</h2>
+                <p class="descripcion">
+                     Chocolate aromático suave, combinado con avellanas tostadas para un sabor gourmet
+                </p>
+                <div class="card-footer">
+                    <div class="cantidad-selector">
+                        <button class="cantidad-btn" onclick="cambiarCantidad(2, -1)">-</button>
+                        <span class="cantidad-display" id="cantidad-2">1</span>
+                        <button class="cantidad-btn" onclick="cambiarCantidad(2, 1)">+</button>
+                    </div>
+                    <button class="btn-comprar" onclick="agregarAlCarrito(2, 'Chocolate con Pistacho')">
+                        🛒 Agregar
+                    </button>
+                </div>
+            </article>
+
+            <article class="card" data-producto="2">
+                <div class="card-image-container">
+                    <img src="nueces.jpg" alt="nueces">
+                    <span class="badge">💎 Premium</span>
+                </div>
+                <h2>Chocolates con nueces </h2>
+                <p class="descripcion">
+                    Chocolate natural con nueces suavemente tostadas que aportan una textura crujiente y un sabor cálido y auténtico.
+                </p>
+                <div class="card-footer">
+                    <div class="cantidad-selector">
+                        <button class="cantidad-btn" onclick="cambiarCantidad(2, -1)">-</button>
+                        <span class="cantidad-display" id="cantidad-2">1</span>
+                        <button class="cantidad-btn" onclick="cambiarCantidad(2, 1)">+</button>
+                    </div>
+                    <button class="btn-comprar" onclick="agregarAlCarrito(2, 'Chocolate con Pistacho')">
+                        🛒 Agregar
+                    </button>
+                </div>
+            </article>
+
+            <article class="card" data-producto="3">
+                <div class="card-image-container">
+                    <img src="almendras.jpeg" alt="almendras">
+                    <span class="badge">💎 Premium</span>
+                </div>
+                <h2>Chocolates con almendras</h2>
+                <p class="descripcion">
+                    Chocolate  saludable con cacao premium y almendras tostadas que aportan crocancia y energía natural
+                </p>
+                <div class="card-footer">
+                    <div class="cantidad-selector">
+                        <button class="cantidad-btn" onclick="cambiarCantidad(3, -1)">-</button>
+                        <span class="cantidad-display" id="cantidad-3">1</span>
+                        <button class="cantidad-btn" onclick="cambiarCantidad(3, 1)">+</button>
+                    </div>
+                    <button class="btn-comprar" onclick="agregarAlCarrito(3, 'Chocolate con Avellanas')">
+                        🛒 Agregar
+                    </button>
+                </div>
+            </article>
+
+            <article class="card" data-producto="4">
+                <div class="card-image-container">
+                    <img src="pecanas.jpg" alt="pecanas">
+                    <span class="badge">💎 Premium</span>
+                </div>
+                <h2>Chocolates con Pecanas</h2>
+                <p class="descripcion">
+                    Mezcla dulce y natural con pecanas crocantes que aportan textura y un sabor elegante
+                </p>
+                <div class="card-footer">
+                    <div class="cantidad-selector">
+                        <button class="cantidad-btn" onclick="cambiarCantidad(4, -1)">-</button>
+                        <span class="cantidad-display" id="cantidad-4">1</span>
+                        <button class="cantidad-btn" onclick="cambiarCantidad(4, 1)">+</button>
+                    </div>
+                    <button class="btn-comprar" onclick="agregarAlCarrito(4, 'Chocolate con Pecanas')">
+                        🛒 Agregar
+                    </button>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <div class="carrito-flotante" onclick="verCarrito()">
+        🛒 Carrito
+        <span class="carrito-count" id="carrito-total">0</span>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        let cantidades = {1: 1, 2: 1, 3: 1, 4: 1};
+        let carritoTotal = 0;
+
+        function cambiarCantidad(id, cambio) {
+            cantidades[id] = Math.max(1, Math.min(10, cantidades[id] + cambio));
+            document.getElementById(`cantidad-${id}`).textContent = cantidades[id];
+        }
+
+        function agregarAlCarrito(id, nombre) {
+            const cantidad = cantidades[id];
+            carritoTotal += cantidad;
+            
+            document.getElementById('carrito-total').textContent = carritoTotal;
+            
+            mostrarNotificacion(`✓ ${cantidad} ${nombre} agregado${cantidad > 1 ? 's' : ''} al carrito`);
+            
+            cantidades[id] = 1;
+            document.getElementById(`cantidad-${id}`).textContent = 1;
+            
+            const card = document.querySelector(`[data-producto="${id}"]`);
+            card.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                card.style.transform = '';
+            }, 300);
+        }
+
+        function mostrarNotificacion(mensaje) {
+            const notif = document.getElementById('notification');
+            notif.textContent = mensaje;
+            notif.classList.add('show');
+            
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+
+        function verCarrito() {
+            if (carritoTotal > 0) {
+                mostrarNotificacion(`🛒 Tienes ${carritoTotal} producto${carritoTotal > 1 ? 's' : ''} en tu carrito`);
+            } else {
+                mostrarNotificacion('Tu carrito está vacío');
+            }
+        }
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('button') && !e.target.closest('.cantidad-selector')) {
+                    this.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
